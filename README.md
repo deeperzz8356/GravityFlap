@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Gravity Flap
 
-# Run and deploy your AI Studio app
+A browser arcade game built with React, TypeScript, and Vite. Flip gravity to navigate obstacles and build a high score.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1bb6HY91WdkQRtuHXSEy66gyXlef-g1rK
+- Keyboard, mouse, and touch input for gravity changes
+- Difficulty and visual theme selectors
+- Best score saved in browser local storage
+- Sample leaderboard data and optional Gemini-generated game-over commentary
 
-## Run Locally
+The leaderboard is currently sample data, not a shared online leaderboard.
 
-**Prerequisites:**  Node.js
+## Run locally
 
+Requires Node.js and npm.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+git clone https://github.com/deeperzz8356/GravityFlap.git
+cd GravityFlap
+npm install
+npm run dev
+```
+
+Vite is configured to use port 3000. To build the app, run `npm run build`.
+
+The existing Gemini integration reads `GEMINI_API_KEY` and embeds its value into client-side code via Vite. **Do not use a real secret in a public build.** The implementation includes a fallback message when no key is configured; its end-to-end behavior has not been verified in this review.
+
+## Project structure
+
+- `App.tsx` — menus and game state
+- `components/GameCanvas.tsx` — canvas gameplay
+- `services/` — commentary and sound services
